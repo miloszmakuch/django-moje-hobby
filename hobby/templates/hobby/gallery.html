@@ -1,0 +1,29 @@
+{% extends "hobby/base.html" %}
+
+{% block content %}
+<section>
+    <h1>Moje gry komputerowe</h1>
+    <p>Liczba gier w bazie: <strong>{{ total_games }}</strong></p>
+
+    <div class="gallery-grid">
+        {% for game in games %}
+            <article class="game-card">
+                <h2>{{ game.title }}</h2>
+                <p><strong>Gatunek:</strong> {{ game.genre }}</p>
+                <p><strong>Rok wydania:</strong> {{ game.release_year }}</p>
+                <p>
+                    <strong>Status:</strong>
+                    {% if game.completed %}
+                        Ukończona
+                    {% else %}
+                        W trakcie / do ogrania
+                    {% endif %}
+                </p>
+                <a href="{% url 'game_detail' game.pk %}">Zobacz szczegóły</a>
+            </article>
+        {% empty %}
+            <p>Brak gier w bazie danych.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

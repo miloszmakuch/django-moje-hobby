@@ -1,0 +1,25 @@
+{% extends "hobby/base.html" %}
+
+{% block content %}
+<article class="game-detail">
+    <h1>{{ game.title }}</h1>
+    <ul>
+        <li><strong>Gatunek:</strong> {{ game.genre }}</li>
+        <li><strong>Platforma:</strong> {{ game.platform }}</li>
+        <li><strong>Rok wydania:</strong> {{ game.release_year }}</li>
+        <li>
+            <strong>Status:</strong>
+            {% if game.completed %}
+                Ukończona
+            {% else %}
+                Nieukończona
+            {% endif %}
+        </li>
+    </ul>
+
+    <h2>Opis</h2>
+    <p>{{ game.description }}</p>
+
+    <p><a href="{% url 'gallery' %}">← Powrót do galerii</a></p>
+</article>
+{% endblock %}
