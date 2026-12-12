@@ -1,4 +1,5 @@
 {% extends "hobby/base.html" %}
+{% load static %}
 
 {% block content %}
 <section>
@@ -26,4 +27,24 @@
         {% endfor %}
     </div>
 </section>
+<section class="api-section">
+    <h2>Gry pobrane z API</h2>
+    <p>Dane są pobierane z endpointu <code>/api/games/</code> bez przeładowania strony.</p>
+
+    <div class="api-controls">
+        <label for="api-filter">Status:</label>
+        <select id="api-filter">
+            <option value="">Wszystkie</option>
+            <option value="true">Ukończone</option>
+            <option value="false">Nieukończone</option>
+        </select>
+        <button type="button" id="api-load-btn">Wczytaj dane</button>
+    </div>
+
+    <p id="api-loading" class="api-loading" hidden>Ładowanie danych...</p>
+    <p id="api-message" class="api-message" role="alert" hidden></p>
+    <div id="api-results" class="api-results"></div>
+</section>
+
+<script src="{% static 'hobby/games_api.js' %}"></script>
 {% endblock %}

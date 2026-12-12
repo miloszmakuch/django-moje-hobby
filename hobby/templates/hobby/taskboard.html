@@ -1,0 +1,30 @@
+{% extends "hobby/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="taskboard">
+    <h1>TaskBoard</h1>
+
+    <form id="task-form" novalidate>
+        <input type="text" id="task-input" placeholder="Nowe zadanie..." maxlength="200" autocomplete="off">
+        <button type="submit">Dodaj</button>
+    </form>
+
+    <p id="message" class="message" role="alert" hidden></p>
+
+    <div class="taskboard-filters">
+        <button type="button" class="filter-btn active" data-filter="all">Wszystkie</button>
+        <button type="button" class="filter-btn" data-filter="active">Aktywne</button>
+        <button type="button" class="filter-btn" data-filter="completed">Ukończone</button>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <p class="taskboard-summary">
+        Wszystkie: <strong id="count-total">0</strong> |
+        Ukończone: <strong id="count-completed">0</strong>
+    </p>
+</section>
+
+<script src="{% static 'hobby/taskboard.js' %}"></script>
+{% endblock %}
