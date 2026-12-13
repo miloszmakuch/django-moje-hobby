@@ -82,7 +82,6 @@ h1 {
     color: #2980b9;
 }
 
-/* Strona szczegółów gry */
 .game-detail {
     max-width: 720px;
     margin: 30px auto;
@@ -113,7 +112,6 @@ h1 {
     line-height: 1.6;
 }
 
-/* Przyciski linków w galerii i szczegółach */
 .game-card a,
 .game-detail a {
     display: inline-block;
@@ -132,7 +130,6 @@ h1 {
     background-color: #1f6391;
 }
 
-/* ---------- TaskBoard ---------- */
 .taskboard {
     width: 100%;
     max-width: 600px;
@@ -239,8 +236,6 @@ h1 {
     margin-top: 15px;
 }
 
-
-/* ---------- Sekcja API (Laboratorium 4) ---------- */
 .api-section {
     width: 100%;
     max-width: 1100px;

@@ -2,8 +2,8 @@
 
 const API_URL = '/api/tasks/';
 
-let tasks = [];            // aktualna lista zadań pobrana z backendu
-let currentFilter = 'all'; // 'all' | 'active' | 'completed'
+let tasks = [];
+let currentFilter = 'all';
 
 const form = document.getElementById('task-form');
 const input = document.getElementById('task-input');
@@ -12,9 +12,6 @@ const messageBox = document.getElementById('message');
 const countTotal = document.getElementById('count-total');
 const countCompleted = document.getElementById('count-completed');
 const filterButtons = document.querySelectorAll('.filter-btn');
-
-
-// ---------- Pomocnicze ----------
 
 function getCookie(name) {
     const cookies = document.cookie ? document.cookie.split('; ') : [];
@@ -37,8 +34,6 @@ function clearMessage() {
     messageBox.hidden = true;
 }
 
-// Wspólna funkcja do żądań. Fetch nie odrzuca obietnicy przy 4xx/5xx,
-// więc sprawdzamy response.ok i rzucamy własny błąd z komunikatem z API.
 async function apiRequest(url, options = {}) {
     const headers = { 'Content-Type': 'application/json' };
     const method = (options.method || 'GET').toUpperCase();
@@ -52,7 +47,7 @@ async function apiRequest(url, options = {}) {
     try {
         data = await response.json();
     } catch (e) {
-        // odpowiedź bez JSON-a (np. błąd serwera) – obsłużymy niżej
+
     }
 
     if (!response.ok) {
@@ -63,8 +58,6 @@ async function apiRequest(url, options = {}) {
 }
 
 
-// ---------- Pobieranie ----------
-
 async function loadTasks() {
     try {
         tasks = await apiRequest(API_URL);
@@ -74,8 +67,6 @@ async function loadTasks() {
     }
 }
 
-
-// ---------- Renderowanie ----------
 
 function getVisibleTasks() {
     if (currentFilter === 'active') {
@@ -132,8 +123,6 @@ function updateCounters() {
 }
 
 
-// ---------- Operacje na zadaniach ----------
-
 async function addTask(title) {
     try {
         await apiRequest(API_URL, {
@@ -172,8 +161,6 @@ async function deleteTask(id) {
 }
 
 
-// ---------- Filtry ----------
-
 function setFilter(filter) {
     currentFilter = filter;
     filterButtons.forEach(btn => {
@@ -181,9 +168,6 @@ function setFilter(filter) {
     });
     renderTasks();
 }
-
-
-// ---------- Zdarzenia ----------
 
 form.addEventListener('submit', event => {
     event.preventDefault();

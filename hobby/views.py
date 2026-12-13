@@ -54,7 +54,6 @@ def error_response(message, status):
 
 
 def parse_json_body(request):
-    """Zwraca slownik z JSON-a albo None, gdy dane sa niepoprawne."""
     try:
         data = json.loads(request.body)
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -64,7 +63,6 @@ def parse_json_body(request):
 
 @ensure_csrf_cookie
 def taskboard(request):
-    # ensure_csrf_cookie ustawia ciasteczko csrftoken, ktore czyta JavaScript
     return render(request, 'hobby/taskboard.html')
 
 
@@ -127,7 +125,6 @@ def game_to_dict(game):
 
 @require_GET
 def api_games(request):
-    """Zwraca gry z bazy jako JSON. Filtr: /api/games/?completed=true|false"""
     games = Game.objects.all().order_by('-completed', 'title')
 
     completed = request.GET.get('completed')
